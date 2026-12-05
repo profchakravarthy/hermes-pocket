@@ -1,0 +1,89 @@
+menu "Hermes Pocket Configuration"
+
+    menu "Network & Tailscale"
+
+        config HERMES_WIFI_SSID
+            string "Wi-Fi SSID"
+            default ""
+            help
+                SSID of the 2.4 GHz Wi-Fi network the ESP32-S3 connects to.
+
+        config HERMES_WIFI_PASSWORD
+            string "Wi-Fi Password"
+            default ""
+            help
+                WPA2/WPA3 password for the Wi-Fi network.
+
+        config HERMES_TAILSCALE_AUTH_KEY
+            string "Tailscale Auth Key"
+            default ""
+            help
+                Tailscale authentication key (tskey-auth-...) generated from
+                https://login.tailscale.com/admin/settings/keys.
+
+        config HERMES_DEVICE_NAME
+            string "Tailscale Device Hostname"
+            default "hermes-pocket"
+            help
+                Hostname advertised by this ESP32-S3 on your Tailscale tailnet.
+
+        config HERMES_TAILSCALE_IP
+            string "Hermes Tailscale IP (100.x.y.z)"
+            default "100.64.0.1"
+            help
+                Tailscale IPv4 address (100.x.y.z) of the host running the
+                Hermes Bridge service (bridge.py).
+
+        config HERMES_BRIDGE_PORT
+            int "Hermes Bridge Port"
+            range 1 65535
+            default 8765
+            help
+                TCP WebSocket port of the Hermes Bridge service (default 8765).
+
+        config HERMES_BRIDGE_AUTH_TOKEN
+            string "Hermes Bridge Auth Token (optional)"
+            default ""
+            help
+                Optional bearer token matching BRIDGE_AUTH_TOKEN in bridge/.env.
+                Leave empty if relying solely on Tailscale ACLs.
+
+    endmenu
+
+    menu "Ask Screen Preset Prompts"
+
+        config HERMES_PRESET_1_LABEL
+            string "Preset 1 Button Label"
+            default "Daily Brief"
+
+        config HERMES_PRESET_1_PROMPT
+            string "Preset 1 Prompt Text"
+            default "Give me a concise briefing for today."
+
+        config HERMES_PRESET_2_LABEL
+            string "Preset 2 Button Label"
+            default "System Status"
+
+        config HERMES_PRESET_2_PROMPT
+            string "Preset 2 Prompt Text"
+            default "Check the status of my services and recent alerts."
+
+        config HERMES_PRESET_3_LABEL
+            string "Preset 3 Button Label"
+            default "Quick Ideas"
+
+        config HERMES_PRESET_3_PROMPT
+            string "Preset 3 Prompt Text"
+            default "Suggest three quick high-impact tasks I can do right now."
+
+        config HERMES_PRESET_4_LABEL
+            string "Preset 4 Button Label"
+            default "Tell a Joke"
+
+        config HERMES_PRESET_4_PROMPT
+            string "Preset 4 Prompt Text"
+            default "Tell me a short clever tech joke."
+
+    endmenu
+
+endmenu

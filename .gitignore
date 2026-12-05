@@ -1,0 +1,17 @@
+# OS & archives
+.DS_Store
+bridge.zip
+
+# Python bridge
+bridge/.env
+bridge/.venv/
+bridge/__pycache__/
+*.pyc
+.pytest_cache/
+
+# ESP-IDF firmware build outputs & local credentials
+firmware/.cache/
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/

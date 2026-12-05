@@ -1,0 +1,26 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "pmic_axp2101.c"
+        "audio_mgr.c"
+        "tailscale_mgr.c"
+        "hermes_ws.c"
+        "ui_manager.c"
+        "cyberbot_hologram.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        nvs_flash
+        esp_wifi
+        esp_netif
+        esp_event
+        esp_timer
+        driver
+        esp_driver_gpio
+        esp_driver_i2c
+        esp_driver_i2s
+        mbedtls
+        json
+        tailtiny
+        waveshare__esp32_s3_touch_amoled_1_75
+)
